@@ -1,6 +1,8 @@
-This guide walks you through cloning the latest stable Amazon Machine Image (AMI) configured with Millstone. Most new users will want to use this guide. Docs for individuals wishing to configure their instance or modify source code are coming soon.
+This guide walks you through cloning the latest stable Amazon Machine Image (AMI) configured with Millstone. All new users will want to use this guide. Docs for individuals wishing to configure their instance or modify source code are coming soon.
 
 ### Before Reading this Guide
+
+Please read the [Introduction to Millstone](https://github.com/churchlab/churchlab.github.io/wiki/Introduction-to-Millstone) before going through these steps, so we don't waste your time.
 
 ### Create an Amazon AWS Account
 
@@ -8,9 +10,9 @@ You need to create to an Amazon Web Services (AWS) account. [Brad Chapman's gett
 
 ### Cloning the AMI
 
-1. In the [EC2 console](https://console.aws.amazon.com/ec2/v2/home), navigate to Instances, then press the Launch Instance button. This will launch a wizard that walks you through setting up a new instance. The following steps provide instructions for configuring this instance.
+In the [EC2 console](https://console.aws.amazon.com/ec2/v2/home), navigate to Instances, then press the Launch Instance button. This will launch a wizard that walks you through setting up a new instance. The following steps provide instructions for configuring this instance.
 
-2. In the new instance wizard, choose the latest Millstone AMI. Make sure you're in the N. Virginia instance (upper right dropdown)
+1. In the new instance wizard, choose the latest Millstone AMI. Make sure you're in the N. Virginia instance (upper right dropdown)
 
 3. On the 'Choose instance type' tab, select an instance according to your needs. We recommend m3.medium (select General Purpose on the left).
 
