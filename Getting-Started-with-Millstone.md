@@ -1,5 +1,7 @@
 This guide walks you through cloning the latest stable Amazon Machine Image (AMI) configured with Millstone. All new users will want to use this guide. Docs for individuals wishing to configure their instance or modify source code are coming soon.
 
+{:toc}
+
 ### Before Reading this Guide
 
 Please read the [Introduction to Millstone](https://github.com/churchlab/churchlab.github.io/wiki/Introduction-to-Millstone) before going through these steps, so we don't waste your time.
@@ -48,21 +50,21 @@ It should not be necessary at the moment, but if you need to SSH into the server
 
 If permissions fail, `chmod` the key's permissions to 700.
 
-### Initial Millstone start
+### Using Millstone
 
 #### Registration
 
-Once Millstone is installed, you should be greeted with the Millstone logo and a login/register page. Register a user with a login, email, and password. _Currently, we only allow one user per instance. After the first user is registered, registration is closed._ *Don't forget your username and password, as there is currently no 'reminder' functionality.*
+Once Millstone is installed, you should be greeted with the Millstone logo and a login/register page. Register a user with a login, email, and password. _Currently, we only allow one user per instance. After the first user is registered, registration is closed._ **Don't forget your username and password, as there is currently no 'reminder' functionality.**
 
-### New Project and First Alignment
+#### New Project and First Alignment
 Once you register, you can create a new project, and you will the prompted to give it a short name. After, you will be taken to the create alignment screen. Choose a name for your first alignment, which will pair a reference genome with a set of samples to align. One project can have multiple alignments.
 
-#### Reference Genome
+##### 1. Reference Genome
 You can select a reference genome from NCBI or upload a custom reference. Load file from NCBI - Simply fill in the accession number (of the form NC_XXXXXX.X or similar) and give the reference genome a name. If you'd like to use a custom reference genome, you can upload a file from your desktop. You can check to make sure you've got the right accession number by comparing your genome's size to the number of nucleotides present in the reference genome. _If you use a FASTA there will be no variant annotation information, so Genbank is recommended if you have one._
 
-#### Samples
+##### 2. Samples
 
-Once that's done, move on to the samples section. This happens in two steps. First, you download the targets template and fill it in, one row per sample. For each sample only three things are needed:
+Once that's done, move on to the samples section. Upload samples via the green _New_ button. This happens in two steps. First, you download the targets template and fill it in, one row per sample. For each sample only three columns are required:
 * a sample name
 *read_1_file
 *read_2_file 
