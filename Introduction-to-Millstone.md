@@ -1,0 +1,30 @@
+
+
+### Your Data
+You really just need two things to use Millstone:
+
+**One or more reference genomes (Genbank or FASTA format)**: If you are using a FASTA genome, you obviously cannot use SNPEff's variant annotation, so we recommend Genbank if it is available. If your genome is on Genbank, Millstone can pull the record straight from NCBI.
+**Illumina HiSeq/MiSeq FASTQ Reads for one or more samples**: We've thoroughly tested our pipeline with paired-end data, but single-end should work as well. You need two files per sample, one for read one, and one for read two. Millstone cannot (yet) split on multi-sample barcodes or on interleaved paired-end reads, so you'll have to do that yourself beforehand. 
+
+### What Millstone can do for you
+
+Millstone 0.5 currently does:
+* read alignment
+* SNV calling
+* SNV annotation
+* alignment and variant visualization
+* variant analysis (i.e. searching, comparison, filtering)
+
+In the next few releases, we will add these features: 
+* structural variant calling
+* genome versioning
+* exporting aligned samples as new reference genomes
+* designing MAGE and CRISPR oligos
+
+This might seem obvious, but in the forseeable future Millstone will not:
+* perform de-novo assembly
+* align RNA-seq or CHIP-seq data
+* refactor genes or genomes
+* make you breakfast
+
+Finally, `0.5` is our first public release of Millstone, and there are bound to be some bugs. Thanks for helping us find them! 
