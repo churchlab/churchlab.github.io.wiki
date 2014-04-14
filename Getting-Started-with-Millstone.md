@@ -1,6 +1,5 @@
 This guide walks you through cloning the latest stable Amazon Machine Image (AMI) configured with Millstone. All new users will want to use this guide. Docs for individuals wishing to configure their instance or modify source code are coming soon.
 
-{:toc}
 
 ### Before Reading this Guide
 
