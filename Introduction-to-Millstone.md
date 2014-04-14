@@ -5,7 +5,9 @@ You really just need two things to use Millstone:
 
 _Note: Millstone is meant for smaller genomes (i.e. not Humans). We use Millstone with E. coli genomes (4.6 MB) but Millstone should work well for most microbial genomes like Saccharomyces. Try larger genomes at your own risk._
 
-**Illumina HiSeq/MiSeq FASTQ Reads for one or more samples**: We've thoroughly tested our pipeline with paired-end data, but single-end should work as well. You need two files per sample, one for read one, and one for read two. Millstone cannot (yet) split on multi-sample barcodes or on interleaved paired-end reads, so you'll have to do that yourself beforehand. 
+**Illumina HiSeq/MiSeq FASTQ Reads for one or more samples**: We've thoroughly tested our pipeline with paired-end data, but single-end should work as well. You need two files per sample, one for read one, and one for read two. Millstone cannot (yet) split on multi-sample barcodes or on interleaved paired-end reads, so you'll have to do that yourself beforehand.
+
+_Note: Extremely high-coverage samples and short fragments with non-overlapping reads might cause difficulties. Try at your own risk. You might consider downsampling or cleaning the reads with a tool like SeqPrep._
 
 ### What Millstone can do for you
 
