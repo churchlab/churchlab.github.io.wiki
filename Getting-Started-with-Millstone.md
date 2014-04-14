@@ -1,9 +1,11 @@
 This guide walks you through cloning the latest stable Amazon Machine Image (AMI) configured with Millstone. Most new users will want to use this guide. Docs for individuals wishing to configure their instance or modify source code are coming soon.
 
-### Prerequisites
+### Before Reading this Guide
 
-You need to create to an Amazon Web Services (AWS) account. Brad Chapman's getting started guide for cloudbiolinux has a solid first chapter with instructions on getting everything setup.
-https://github.com/chapmanb/cloudbiolinux/blob/master/doc/intro/gettingStarted_CloudBioLinux.pdf?raw=true
+### Create an Amazon AWS Account
+
+You need to create to an Amazon Web Services (AWS) account. (Brad Chapman's getting started guide for cloudbiolinux)[https://github.com/chapmanb/cloudbiolinux/blob/master/doc/intro/gettingStarted_CloudBioLinux.pdf?raw=true] has a solid first chapter with instructions on getting everything set up.
+
 
 ### Cloning the AMI
 
