@@ -4,8 +4,7 @@ This guide walks you through cloning the latest stable Amazon Machine Image (AMI
 
 ### Create an Amazon AWS Account
 
-You need to create to an Amazon Web Services (AWS) account. (Brad Chapman's getting started guide for cloudbiolinux)[https://github.com/chapmanb/cloudbiolinux/blob/master/doc/intro/gettingStarted_CloudBioLinux.pdf?raw=true] has a solid first chapter with instructions on getting everything set up.
-
+You need to create to an Amazon Web Services (AWS) account. [Brad Chapman's getting started guide for cloudbiolinux](https://github.com/chapmanb/cloudbiolinux/blob/master/doc/intro/gettingStarted_CloudBioLinux.pdf?raw=true) has a solid first chapter with instructions on getting everything set up.
 
 ### Cloning the AMI
 
