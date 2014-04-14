@@ -1,9 +1,9 @@
 
-
 ### Your Data
 You really just need two things to use Millstone:
 
 **One or more reference genomes (Genbank or FASTA format)**: If you are using a FASTA genome, you obviously cannot use SNPEff's variant annotation, so we recommend Genbank if it is available. If your genome is on Genbank, Millstone can pull the record straight from NCBI.
+
 **Illumina HiSeq/MiSeq FASTQ Reads for one or more samples**: We've thoroughly tested our pipeline with paired-end data, but single-end should work as well. You need two files per sample, one for read one, and one for read two. Millstone cannot (yet) split on multi-sample barcodes or on interleaved paired-end reads, so you'll have to do that yourself beforehand. 
 
 ### What Millstone can do for you
