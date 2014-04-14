@@ -23,12 +23,10 @@ In the [EC2 console](https://console.aws.amazon.com/ec2/v2/home), navigate to In
 6. In 'Tag instance', fill in an informative value for the 'Name' key. I like the name to include the date it was created and a description of what the instance is running (e.g. `2014_04_01_mutate_all_the_things`).
 
 7. For security group, configure a group appropriate to your needs. Most users will want to create a security group with all of the following open. (_This will make your instance publicly visible to someone trying random EC2 IPs, but login is still required._):
-
     * All ICMP
     * All TCP
     * All UDP
     * SSH
-
 8. Continue to the final tab where you'll press 'Launch the instance'. Select or create a key. If you create the key, download and save the private key. (_If you lose the private key there's no way to ssh back into your instance. You'll have to terminate it and create a new one._)
 
 It takes about 5-10 minutes for the instance to launch and all bootstrapping to finish, after which your Millstone is ready to grind!
@@ -44,7 +42,7 @@ It may take some time for your instance to initialize, wait until all status che
 
 #### On the command line (just in case)
 
-It should not be necessary at the moment, but if you need to ssh in, the command is:
+It should not be necessary at the moment, but if you need to SSH into the server, the command is:
 
     `ssh -i ~/.ssh/your-key.pem ubuntu@ec2-xx-xx-xx-xx.compute-1.amazonaws.com`
 
@@ -56,19 +54,21 @@ If permissions fail, `chmod` the key's permissions to 700.
 
 Once Millstone is installed, you should be greeted with the Millstone logo and a login/register page. Register a user with a login, email, and password. _Currently, we only allow one user per instance. After the first user is registered, registration is closed._ *Don't forget your username and password, as there is currently no 'reminder' functionality.*
 
-#### New Project
+### New Project and First Alignment
+Once you register, you can create a new project, and you will the prompted to give it a short name. After, you will be taken to the create alignment screen. Choose a name for your first alignment, which will pair a reference genome with a set of samples to align. One project can have multiple alignments.
 
-Once you register, you can create a new project and it will automatically take you to the create alignment screen, where you can specify a reference genome (FA or Genbank) and experiment samples with pair end read data (FASTQ). 
+#### Reference Genome
+You can select a reference genome from NCBI or upload a custom reference. Load file from NCBI - Simply fill in the accession number (of the form NC_XXXXXX.X or similar) and give the reference genome a name. If you'd like to use a custom reference genome, you can upload a file from your desktop. You can check to make sure you've got the right accession number by comparing your genome's size to the number of nucleotides present in the reference genome. _If you use a FASTA there will be no variant annotation information, so Genbank is recommended if you have one._
 
-### Creating a new project:
+#### Samples
 
-You will the prompted to give a short name to a project - this is currently unchangable so chose wisely! If you get stuck or don't like what you picked, exit back to the main millstone page and click on your project's new name to delete it. 
+Once that's done, move on to the samples section. This happens in two steps. First, you download the targets template and fill it in, one row per sample. For each sample only three things are needed:
+* a sample name
+*read_1_file
+*read_2_file 
+These filenames need to match the actual files you will upload.
 
-Once you've picked a name for the project, you'll be asked to set a name for the alignment. The main difference here is that an alignment consists of a one-to-one pair with a reference genome - name accordingly. (Current versions lack a next button here to page through the alignment creation steps, but your name for the alignment is saved, and can be advanced by clicking along the bar under Create Alignment.) 
 
-Add a reference genome to your project by clicking the new button, and selecting load file from NCBI - Simply fill in the accession number (of the form NC_XXXXXX.X or similar) and give the reference genome a name. If you'd like to use a custom reference, place the file on the server using SCP or similar and give Millstone the absolute server path to your custom file. Check to make sure you've got the right accession number by comparing your genome's size to the number of nucleotides present in the reference genome. 
-
-Once that's done, move on to the samples section. After you've moved over your samples to the instance, preferably on a EBS or other stable storage, you can tell Millstone where to find your samples using the template provided (a less typing intensive version of this is coming). The targets template can be intimidating, but only three things are needed - a sample name, read_1_path, and read_2_path. Set these by hand (pay careful attention to where you put your files!) and upload the completed template to the server. If all goes well you should have your samples imported into Millstone. If you're coming from mac or windows, don't upload straight from your excel export, open in text wrangler or similar and save as, making sure to export with unix line breaks. Otherwise millstone will try (as of the current build). If it still doesn't upload properly, check the troubleshooting section below for hints and common bugs with the importation process. 
 
 
 
