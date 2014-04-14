@@ -19,7 +19,7 @@ https://github.com/chapmanb/cloudbiolinux/blob/master/doc/intro/gettingStarted_C
 
 6. In 'Tag instance', fill in an informative value for the 'Name' key. I like the name to include the date it was created and a description of what the instance is running (e.g. `2014_04_01_mutate_all_the_things`).
 
-7. For security group, configure a group appropriate to your needs. Most users will want to create a security group with all of the following open. (_This will make your instance publicly visible to someone trying random EC2 IPs, login is still required._):
+7. For security group, configure a group appropriate to your needs. Most users will want to create a security group with all of the following open. (_This will make your instance publicly visible to someone trying random EC2 IPs, but login is still required._):
 
     * All ICMP
     * All TCP
@@ -34,7 +34,7 @@ It takes about 5-10 minutes for the instance to launch and all bootstrapping to 
 
 #### In the browser
 
-The webpage to go to can be found under *Public DNS*. The url should look like:
+The webpage to go to can be found under **Public DNS**. The url should look like:
 `ec2-xx-xx-xx-xx.compute-1.amazonaws.com`
 
 It may take some time for your instance to initialize, wait until all status checks are completed before attempting to log in. If the server doesn't come up, it might still be loading.
