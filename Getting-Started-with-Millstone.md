@@ -17,47 +17,45 @@ https://github.com/chapmanb/cloudbiolinux/blob/master/doc/intro/gettingStarted_C
 
 5. In 'Add storage', increase the size of the root drive to the amount of space that you'll need. For bacterial genomes, about 2 GB per sample should be more than enough (i.e. 100 samples = 200 GB).
 
-6. In 'Tag instance', fill in an informative value for the 'Name' key. I like the name to include the date it was created and a description of what the instance is running (e.g. 2014_04_01_mutate_all_the_things).
+6. In 'Tag instance', fill in an informative value for the 'Name' key. I like the name to include the date it was created and a description of what the instance is running (e.g. `2014_04_01_mutate_all_the_things`).
 
-7. For security group, configure a group appropriate to your needs. Most users will want to create a security group with all of the following open (**NOTE**: This will make your instance publically visible, but login is still required.):
+7. For security group, configure a group appropriate to your needs. Most users will want to create a security group with all of the following open. (_This will make your instance publicly visible to someone trying random EC2 IPs, login is still required._):
+
     * All ICMP
     * All TCP
     * All UDP
     * SSH
-8. Continue to the final tab where you'll press 'Launch the instance'. Select or create a key. If you create the key, download and save the private key. (**NOTE:** If you lose the private key there's no way to ssh back into your instance. You'll have to terminate it and create a new one.)
 
-It takes about 5-10 minutes for the instance to launch and all bootstrapping to finished, after which your Millstone is ready to grind!
+8. Continue to the final tab where you'll press 'Launch the instance'. Select or create a key. If you create the key, download and save the private key. (_If you lose the private key there's no way to ssh back into your instance. You'll have to terminate it and create a new one._)
+
+It takes about 5-10 minutes for the instance to launch and all bootstrapping to finish, after which your Millstone is ready to grind!
 
 ### Accessing your instance
 
-From the web, visit: ec2-xx-xx-xx-xx.compute-1.amazonaws.com (replacing the x's). This can be found by going to "Instances" and finding your created instance. The webpage to go to can be found under Public DNS. It may take some time for your instance to initialize, wait until all status checks are completed before attempting to log in. 
+#### In the browser
 
-To ssh in:
+The webpage to go to can be found under *Public DNS*. The url should look like:
+`ec2-xx-xx-xx-xx.compute-1.amazonaws.com`
 
-    ssh -i ~/.ssh/your-key.pem ubuntu@ec2-xx-xx-xx-xx.compute-1.amazonaws.com
+It may take some time for your instance to initialize, wait until all status checks are completed before attempting to log in. If the server doesn't come up, it might still be loading.
 
-(If permissions fail, chmod the key's permissions to 700)
+#### On the command line (just in case)
+
+It should not be necessary at the moment, but if you need to ssh in, the command is:
+
+    `ssh -i ~/.ssh/your-key.pem ubuntu@ec2-xx-xx-xx-xx.compute-1.amazonaws.com`
+
+If permissions fail, `chmod` the key's permissions to 700.
 
 ### Initial Millstone start
-(Currently, account creation does not exist. This is written using the current build where there exists a prebuilt admin account that you can log into and use)
 
-Confirm that Millstone is installed and working properly by going to the web page you found above. You should be greeted with a webpage that asks you to create a project. Click create a project or log in (upper right) to the admin account that comes with a fresh Millstone install. This will put you back to the main page where you can select create a new project. 
+#### Registration
 
-### Moving your data over:
-Once you've confirmed that Millstone is working properly, ssh into your server to confirm that your key pair is working properly and that you're comfortable with Millstone's structure (see GitHub's main discussion of how to use ssh keys for a primer if you run into key issues). If you followed the default creation guidelines, you likely have a elastic cloud storage instance created as your main storage. This is already mounted and ready to go
+Once Millstone is installed, you should be greeted with the Millstone logo and a login/register page. Register a user with a login, email, and password. _Currently, we only allow one user per instance. After the first user is registered, registration is closed._ *Don't forget your username and password, as there is currently no 'reminder' functionality.*
 
-Place the files that you wish to put on the Millstone server into a single folder for ease of use, and use rsync or scp to transfer over the files using the url and login you found early for ssh logins. Briefly, you want something like this:
+#### New Project
 
-    scp -r -i ~/.ssh/YOUR-KEY /PATH-TO-FOLDER-YOUR-COMPUTER ubuntu@ec2-YOUR-NODE.compute-1.amazonaws.com:/PATH-TO-FOLDER-INSTANCE 
-
-where -r indicates that we want to move over a folder, -i indicates that we want to move over using a key, /YOUR-KEY is the location of your .pem key, /PATH-TO-FOLDER-YOUR-COMPUTER is where you put the files millstone wants to use, YOUR-NODE is the url that amazon gives you, and PATH-TO-FOLDER-INSTANCE is the location of the folder where we want our sequences to go. This may take some time so go get a coffee and start working on setting up that project
-
-We recommend you use rsync as it is a bit less dumb than scp. Using the same conventions, it should look like this:
-
-     rsync -rav -e "ssh -i /FULL-PATH-TO-KEY" /PATH-TO-FOLDER-YOUR-COMPUTER ubuntu@ec2-YOUR-NODE.compute-1.amazonaws.com:/PATH-TO-FOLDER-INSTANCE --progress
-
-Once this is done your files should be on the cloud! Check using ls to make sure everything is there and move on. 
-
+Once you register, you can create a new project and it will automatically take you to the create alignment screen, where you can specify a reference genome (FA or Genbank) and experiment samples with pair end read data (FASTQ). 
 
 ### Creating a new project:
 
