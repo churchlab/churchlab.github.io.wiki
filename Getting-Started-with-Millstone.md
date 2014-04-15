@@ -1,27 +1,32 @@
-This guide walks you through cloning the latest stable Amazon Machine Image (AMI) configured with Millstone. All new users will want to use this guide. Docs for individuals wishing to configure their instance or modify source code are coming soon.
+This guide walks you through cloning the latest stable Amazon Machine Image (AMI) configured with Millstone. The AMI will automatically set up Millstone, all you need to do is clone it into an Amazon instance, start the instance, and log in. 
 
+_All new users will want to use this guide. Docs for individuals wishing to configure their instance or modify source code are coming soon._
 
 ### Before Reading this Guide
 
-Please read the [Introduction to Millstone](https://github.com/churchlab/churchlab.github.io/wiki/Introduction-to-Millstone) before going through these steps, so we don't waste your time.
+**Please read the [Introduction to Millstone](https://github.com/churchlab/churchlab.github.io/wiki/Introduction-to-Millstone) before going through these steps.** That document will help you ensure that Millstone is right for you, and that you have the right sort of data.
 
 ### Create an Amazon AWS Account
 
 You need to create to an Amazon Web Services (AWS) account. [Brad Chapman's getting started guide for cloudbiolinux](https://github.com/chapmanb/cloudbiolinux/blob/master/doc/intro/gettingStarted_CloudBioLinux.pdf?raw=true) has a solid first chapter with instructions on getting everything set up.
 
+### Locating the AMI
+
+**TODO**
+
 ### Cloning the AMI
 
-In the [EC2 console](https://console.aws.amazon.com/ec2/v2/home), navigate to Instances, then press the Launch Instance button. This will launch a wizard that walks you through setting up a new instance. The following steps provide instructions for configuring this instance.
+Load up your AWS account. In the [EC2 console](https://console.aws.amazon.com/ec2/v2/home), navigate to Instances, then press the Launch Instance button. This will launch a wizard that walks you through setting up a new instance. The following steps provide instructions for configuring this instance.
 
 1. In the new instance wizard, choose the latest Millstone AMI. Make sure you're in the N. Virginia instance (upper right dropdown)
 
 3. On the 'Choose instance type' tab, select an instance according to your needs. We recommend m3.medium (select General Purpose on the left).
 
-4. In 'Configure instance', the only setting we recommend changing is explicitly setting the Availability Zone (we always use `us-east-1a`). You can only move EBS (Amazon hard-drives) between instances in the same zone, so it'll make things easier to consistently make everything in the same zone.
+4. In 'Configure instance', the only setting we recommend changing is explicitly setting the Availability Zone (we always use `us-east-1a`). You can only move EBS (Amazon hard drives) between instances in the same zone, so it'll make things easier to consistently make everything in the same zone.
 
 5. In 'Add storage', increase the size of the root drive to the amount of space that you'll need. For bacterial genomes, about 2 GB per sample should be more than enough (i.e. 100 samples = 200 GB).
 
-6. In 'Tag instance', fill in an informative value for the 'Name' key. I like the name to include the date it was created and a description of what the instance is running (e.g. `2014_04_01_mutate_all_the_things`).
+6. In 'Tag instance', fill in an informative value for the 'Name' key. We like the name to include the date it was created and a description of what the instance is running (e.g. `2014_04_01_mutate_all_the_things`).
 
 7. For security group, configure a group appropriate to your needs. Most users will want to create a security group with all of the following open. (_This will make your instance publicly visible to someone trying random EC2 IPs, but login is still required._):
     * All ICMP
@@ -39,7 +44,7 @@ It takes about 5-10 minutes for the instance to launch and all bootstrapping to 
 The webpage to go to can be found under **Public DNS**. The url should look like:
 `ec2-xx-xx-xx-xx.compute-1.amazonaws.com`
 
-It may take some time for your instance to initialize, wait until all status checks are completed before attempting to log in. If the server doesn't come up, it might still be loading.
+It may take some time for your instance to initialize. Wait until all status checks are completed before attempting to log in. If the server doesn't come up, it might still be loading.
 
 #### On the command line (just in case)
 
@@ -56,20 +61,61 @@ If permissions fail, `chmod` the key's permissions to 700.
 Once Millstone is installed, you should be greeted with the Millstone logo and a login/register page. Register a user with a login, email, and password. _Currently, we only allow one user per instance. After the first user is registered, registration is closed._ **Don't forget your username and password, as there is currently no 'reminder' functionality.**
 
 #### New Project and First Alignment
-Once you register, you can create a new project, and you will the prompted to give it a short name. After, you will be taken to the create alignment screen. Choose a name for your first alignment, which will pair a reference genome with a set of samples to align. One project can have multiple alignments.
+Once you register, you can create a new project, and you will the prompted to give it a short name. Afterwards, you will be taken to the create alignment screen. There are 5 steps, each with a tab in the top bar. Choose a name for your first alignment, which will pair a reference genome with a set of samples to align. One project can have multiple alignments.
 
-##### 1. Reference Genome
-You can select a reference genome from NCBI or upload a custom reference. Load file from NCBI - Simply fill in the accession number (of the form NC_XXXXXX.X or similar) and give the reference genome a name. If you'd like to use a custom reference genome, you can upload a file from your desktop. You can check to make sure you've got the right accession number by comparing your genome's size to the number of nucleotides present in the reference genome. _If you use a FASTA there will be no variant annotation information, so Genbank is recommended if you have one._
+##### Reference Genome
+Select the Reference Genome tab, and click the green 'New' button. You can select a reference genome from NCBI or upload a custom reference. 
 
-##### 2. Samples
+_Note: If you use a FASTA there will be no variant annotation information, so Genbank is recommended if you have one._
 
-Once that's done, move on to the samples section. Upload samples via the green _New_ button. This happens in two steps. First, you download the targets template and fill it in, one row per sample. For each sample only three columns are required:
-* a sample name
-*read_1_file
-*read_2_file 
-These filenames need to match the actual files you will upload.
+*_Load file from NCBI_: Simply fill in the accession number (of the form NC_XXXXXX.X or similar) and give the reference genome a name. If you'd like to use a custom reference genome, you can upload a file from your desktop. You can check to make sure you've got the right accession number by comparing your genome's size to the number of nucleotides present in the reference genome. 
+*_Upload through browser_: If you have a local file with your genome, you can upload it with this option. If you have a large cassette insertion or plasmid you would also like to align, you can edit the FASTA/Genbank file to insert it into the genome (in the case of a cassette insertion), or add it as a separate chromosome (an additional FASTA or GenBank record). 
 
+##### Samples
+Once that's done, move on to the samples tab. Open the upload samples dialog via the green _New_ button. Uploading happens in two steps. 
 
+**Targets File**: First, we need to upload a _targets file_ so the server knows which FASTQ read files are associated with each sample. Download the targets template; the pop-up dialog box has a _This Template_ link. Fill in this template in Excel or a text editor, one row per sample. For each sample, only three columns are required:
+*Sample_Name
+*Read_1_Filename
+*Read_2_Filename (if your data is paired-end)
+Do not include paths, just filenames. These filenames need to match the actual files you will upload in the next step. If your data is not paired, then keep the Read_2_Filename column blank. _Make sure the file is tab delimited, not comma or whitespace delimited._ Upload the edited template with the _Upload Template..._ button.
+
+**Sample files**: If the format was correct, the dialog box will tell you which samples are awaiting upload. Click the _Upload sample files..._ button and select one or more FASTQ files. Holding the Control key (or Command on Mac) will allow you to select multiple files. You can perform the upload multiple times if necessary, until all your files are uploaded.
+
+##### Submit Alignment
+
+Finally! Click the _Run Alignment_ button in the last tab to start the alignment. (There are currently no user-configurable alignment options in tab #4.) Depending on your genome size, number of samples, and the size of the instance you chose, this could take time. You can see how individual sample alignments are progressing by clicking on the name of the alignment in the Alignments view. Every sample will have an _output log_ link and a Job Status.
+
+#### Viewing Variants
+
+All sample, reference genome, and alignments are listed in the _Data_ view (the toggle switch in the top left). Clicking over to the _Analyze_ view will allow you to filter through multi-sample variants and view their aligned reads. Use the dropdowns on the left below the Data/Analyze toggle to select your alignment and your reference genome and choose _Variants_. Once the alignments are complete, you should see a list of all variants that have been identified across all samples.
+
+#####  Cast vs. Melted
+
+There are two ways to view variants.
+
+**Cast**: Cast displays a summary row for one variant across all samples. You can see how many samples the variant is present in, as well as the variant's effects.
+**Melted**: 'Melting' the view shows one row for every combination of sample and and variant. It essentially multiplies the rows by the number of samples, so you can see data specific to individual samples. If a variant is not called in a sample, it's _Alt_ row will be blank. 
+
+##### Links
+
+There are three link icons next to every sample. 
+*_The magnifying glass_ icon 'zooms in' to the melted view for that variant across all samples. 
+*_The read alignment_ icon shows how individual fastq reads align around a variant. It is useful for doing visual QC on an alignment, to make sure your reads are properly aligned around your variant.
+*_The bar graph_ icon shows the coverage of your reads. Areas of high or low coverage might be of interest, and this view is more compact, which makes it easier to compare multiple samples.
+
+_If an icon is gray in the Cast view, it is disabled because it is too intensive to display many samples simultaneously. Zoom into the variant (with the magnifying glass) and inspect individual samples. You can manually add and remove tracks in Jbrowse via the track list on the left. 
+
+##### Fields and Filtering
+
+Millstone uses a simple to understand query syntax. Below are some examples.
+
+_Currently some of the field names can be confusing. A list of all available fields can be found with the _Fields..._ button. The default column names don't always correspond to the internal field names._
+
+If you want to look at all variants in a certain gene:
+```INFO_EFF_GENE = tolC```
+If you want to look at all variants that have strong or moderate predicted phenotypic effects:
+```INFO_EFF_IMPACT = HIGH | INFO_EFF_IMPACT = LOW```
 
 
 
