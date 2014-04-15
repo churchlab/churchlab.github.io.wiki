@@ -57,7 +57,7 @@ Once Millstone is installed, you should be greeted with the Millstone logo and a
 #### New Project and First Alignment
 Once you register, you can create a new project, and you will the prompted to give it a short name. Afterwards, you will be taken to the create alignment screen. There are 5 steps, each with a tab in the top bar. Choose a name for your first alignment, which will pair a reference genome with a set of samples to align. One project can have multiple alignments.
 
-##### Reference Genome
+###### Reference Genome
 Select the Reference Genome tab, and click the green 'New' button. You can select a reference genome from NCBI or upload a custom reference. 
 
 _Note: If you use a FASTA there will be no variant annotation information, so Genbank is recommended if you have one._
@@ -65,18 +65,18 @@ _Note: If you use a FASTA there will be no variant annotation information, so Ge
 *_Load file from NCBI_: Simply fill in the accession number (of the form NC_XXXXXX.X or similar) and give the reference genome a name. If you'd like to use a custom reference genome, you can upload a file from your desktop. You can check to make sure you've got the right accession number by comparing your genome's size to the number of nucleotides present in the reference genome. 
 *_Upload through browser_: If you have a local file with your genome, you can upload it with this option. If you have a large cassette insertion or plasmid you would also like to align, you can edit the FASTA/Genbank file to insert it into the genome (in the case of a cassette insertion), or add it as a separate chromosome (an additional FASTA or GenBank record). 
 
-##### Samples
+###### Samples
 Once that's done, move on to the samples tab. Open the upload samples dialog via the green _New_ button. Uploading happens in two steps. 
 
 **Targets File**: First, we need to upload a _targets file_ so the server knows which FASTQ read files are associated with each sample. Download the targets template; the pop-up dialog box has a _This Template_ link. Fill in this template in Excel or a text editor, one row per sample. For each sample, only three columns are required:
-*Sample_Name
-*Read_1_Filename
-*Read_2_Filename (if your data is paired-end)
+* Sample_Name
+* Read_1_Filename
+* Read_2_Filename (if your data is paired-end)
 Do not include paths, just filenames. These filenames need to match the actual files you will upload in the next step. If your data is not paired, then keep the Read_2_Filename column blank. _Make sure the file is tab delimited, not comma or whitespace delimited._ Upload the edited template with the _Upload Template..._ button.
 
 **Sample files**: If the format was correct, the dialog box will tell you which samples are awaiting upload. Click the _Upload sample files..._ button and select one or more FASTQ files. Holding the Control key (or Command on Mac) will allow you to select multiple files. You can perform the upload multiple times if necessary, until all your files are uploaded.
 
-##### Submit Alignment
+###### Submit Alignment
 
 Finally! Click the _Run Alignment_ button in the last tab to start the alignment. (There are currently no user-configurable alignment options in tab #4.) Depending on your genome size, number of samples, and the size of the instance you chose, this could take time. You can see how individual sample alignments are progressing by clicking on the name of the alignment in the Alignments view. Every sample will have an _output log_ link and a Job Status.
 
