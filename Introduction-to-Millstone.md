@@ -12,7 +12,7 @@ _Note: Extremely high-coverage samples and short fragments with non-overlapping 
 ### What Millstone can do for you
 
 Millstone 0.5 currently does:
-* read alignment
+* reference-based read alignment
 * SNV calling
 * SNV annotation
 * alignment and variant visualization
@@ -24,7 +24,7 @@ In the next few releases, we will add these features:
 * exporting aligned samples as new reference genomes
 * designing MAGE and CRISPR oligos
 
-This might seem obvious, but in the forseeable future Millstone will not:
+In the forseeable future Millstone will not be able to:
 * perform de-novo assembly
 * align RNA-seq or CHIP-seq data
 * refactor genes or genomes
