@@ -2,6 +2,23 @@ This guide walks you through cloning the latest stable Amazon Machine Image (AMI
 
 _All new users will want to use this guide. Docs for individuals wishing to configure their instance or modify source code are coming soon._
 
+**Table of Contents** 
+
+	- [Before Reading this Guide](#before-reading-this-guide)
+	- [Create an Amazon AWS Account](#create-an-amazon-aws-account)
+	- [Cloning the AMI](#cloning-the-ami)
+	- [Accessing your instance](#accessing-your-instance)
+		- [In the browser](#in-the-browser)
+		- [On the command line](#on-the-command-line-just-in-case)
+	- [Using Millstone](#using-millstone)
+		- [Registration](#registration)
+		- [New Project and First Alignment](#new-project-and-first-alignment)
+	- [Viewing Variants](#viewing-variants)
+		- [Cast vs. Melted](#cast-vs-melted)
+		- [Links](#links)
+		- [Fields and Filtering](#fields-and-filtering)
+			- [Examples](#examples)
+
 ## Before Reading this Guide
 
 **Please read the [Introduction to Millstone](https://github.com/churchlab/churchlab.github.io/wiki/Introduction-to-Millstone) before going through these steps.** That document will help you ensure that Millstone is right for you, and that you have the right sort of data.
