@@ -127,7 +127,7 @@ Variant sets are a way to group variants after filtering. The sets created by de
 
 ###### Creating a blank set
 
-You can create your own blank sets from the Sets tab in the _Data_ view. After creating a set, you can add variants to it in the _Analyze_ view 
+You can create your own blank sets from the Sets tab in the _Data_ view. After creating a set, you can add variants to it in the _Analyze_ view using the checkboxes and the master checkbox dropdown on the left.
 
 ###### Uploading a set from a VCF file
 
