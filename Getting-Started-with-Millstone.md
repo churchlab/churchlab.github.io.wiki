@@ -135,7 +135,7 @@ _If an icon is gray in the Cast view, it is disabled because it is too intensive
 
 Millstone uses a simple to understand query syntax for filtering variants.
 
-_Note: Currently some of the field names can be confusing._ A list of all available fields can be found with the _Fields..._ button. The default column names don't always correspond to the internal field names. There isn't currently a well-documented list of what each field means, but most of them are documented on the VCF specification website under [Genotype Fields](http://www.1000genomes.org/wiki/Analysis/Variant%20Call%20Format/vcf-variant-call-format-version-41#genotype_fields). The `INFO_EFF_*` fields come from[SnpEFF](http://snpeff.sourceforge.net/SnpEff_manual.html#output). 
+_Note: Currently some of the field names can be confusing._ A list of all available fields can be found with the _Fields..._ button. The default column names don't always correspond to the internal field names. There isn't currently a well-documented list of what each field means, but most of them are documented in the [VCF specification](http://www.1000genomes.org/wiki/Analysis/Variant%20Call%20Format/vcf-variant-call-format-version-41). The `INFO_EFF_*` fields come from [SnpEFF](http://snpeff.sourceforge.net/SnpEff_manual.html#output). 
 
 #### Examples
 
