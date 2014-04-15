@@ -38,7 +38,9 @@ You need to create to an Amazon Web Services (AWS) account. [Brad Chapman's gett
 
 ## Cloning the AMI
 
-Load up your AWS account. Click the _Images_ tab in the EC2 control panel. There should be a search box at the top of the table. Search for Millstone, and our public AMI should appear. The AMI ID is `ami-ef839d86`. Select it, then press the Launch button. This will launch a wizard that walks you through setting up a new instance. The following steps provide instructions for configuring this instance.
+1. Login to <https://console.aws.amazon.com/console/home> and proceed to EC2. In the upper-right corner, be sure to select the N. Virgina region. We can't guarantee our AMI is visible outside of that region. From the EC2 dashboard, press `Launch Instance`, which will take you into a Wizard to have you configure your instance.
+
+2. In the Choose AMI tab, select Community AMIs in the left panel, then search for Millstone, or search directly using our beta release ami id: ami-73465f1a.
 
 3. On the 'Choose instance type' tab, select an instance according to your needs. We recommend m3.medium (select General Purpose on the left).
 
