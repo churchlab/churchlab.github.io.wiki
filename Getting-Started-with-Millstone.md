@@ -40,7 +40,7 @@ You need to create to an Amazon Web Services (AWS) account. [Brad Chapman's gett
 
 1. Login to <https://console.aws.amazon.com/console/home> and proceed to EC2. In the upper-right corner, be sure to select the N. Virgina region. We can't guarantee our AMI is visible outside of that region. From the EC2 dashboard, press `Launch Instance`, which will take you into a Wizard to have you configure your instance.
 
-2. In the Choose AMI tab, select Community AMIs in the left panel, then search for Millstone, or search directly using our beta release ami id: ami-73465f1a.
+2. In the Choose AMI tab, select Community AMIs in the left panel, then search for "millstone", or search directly using our beta release ami id: ami-73465f1a.
 
 3. On the 'Choose instance type' tab, select an instance according to your needs. We recommend m3.medium (select General Purpose on the left).
 
