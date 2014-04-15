@@ -80,7 +80,7 @@ If permissions fail, `chmod` the key's permissions to 700.
 
 ### Registration
 
-Once Millstone is installed, you should be greeted with the Millstone logo and a login/register page. Register a user with a login, email, and password. _Currently, we only allow one user per instance. After the first user is registered, registration is closed._ **Don't forget your username and password, as there is currently no 'reminder' functionality.**
+Once Millstone is installed, you should be greeted with the Millstone logo and a login/register page. Register a user with a login, email, and password. _Currently, we only allow one user per instance. After the first user is registered, registration is closed._ **Don't forget your username and password, as there is currently no 'reminder' functionality.** (The only way to change your password at present is to do so through the Django shell, using methods available on the Django auth model `User`.)
 
 ### New Project and First Alignment
 Once you register, you can create a new project, and you will the prompted to give it a short name. Afterwards, you will be taken to the create alignment screen. There are 5 steps, each with a tab in the top bar. Choose a name for your first alignment, which will pair a reference genome with a set of samples to align. One project can have multiple alignments.
