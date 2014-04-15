@@ -83,6 +83,8 @@ Once Millstone is installed, you should be greeted with the Millstone logo and a
 ### New Project and First Alignment
 Once you register, you can create a new project, and you will the prompted to give it a short name. Afterwards, you will be taken to the create alignment screen. There are 5 steps, each with a tab in the top bar. Choose a name for your first alignment, which will pair a reference genome with a set of samples to align. One project can have multiple alignments.
 
+_Note: If you'd prefer to upload files via the command line, see [this guide](https://github.com/churchlab/churchlab.github.io/wiki/Manual-Data-Upload-to-Server)._
+
 #### Reference Genome
 Select the Reference Genome tab, and click the green 'New' button. You can select a reference genome from NCBI or upload a custom reference. 
 
