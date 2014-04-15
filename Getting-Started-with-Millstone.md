@@ -101,6 +101,7 @@ Once that's done, move on to the samples tab. Open the upload samples dialog via
 * Sample_Name
 * Read_1_Filename
 * Read_2_Filename (if your data is paired-end)
+
 Do not include paths, just filenames. These filenames need to match the actual files you will upload in the next step. If your data is not paired, then keep the Read_2_Filename column blank. _Make sure the file is tab delimited, not comma or whitespace delimited._ Upload the edited template with the _Upload Template..._ button.
 
 **Sample files**: If the format was correct, the dialog box will tell you which samples are awaiting upload. Click the _Upload sample files..._ button and select one or more FASTQ files. Holding the Control key (or Command on Mac) will allow you to select multiple files. You can perform the upload multiple times if necessary, until all your files are uploaded.
