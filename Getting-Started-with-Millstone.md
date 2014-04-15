@@ -95,6 +95,7 @@ All sample, reference genome, and alignments are listed in the _Data_ view (the 
 There are two ways to view variants.
 
 **Cast**: Cast displays a summary row for one variant across all samples. You can see how many samples the variant is present in, as well as the variant's effects.
+
 **Melted**: 'Melting' the view shows one row for every combination of sample and and variant. It essentially multiplies the rows by the number of samples, so you can see data specific to individual samples. If a variant is not called in a sample, it's _Alt_ row will be blank. 
 
 ##### Links
@@ -108,44 +109,82 @@ _If an icon is gray in the Cast view, it is disabled because it is too intensive
 
 ##### Fields and Filtering
 
-Millstone uses a simple to understand query syntax. Below are some examples.
+Millstone uses a simple to understand query syntax for filtering variants.
 
-_Note: Currently some of the field names can be confusing._ A list of all available fields can be found with the _Fields..._ button. The default column names don't always correspond to the internal field names. There isn't currently a well-documented list of what each field means, but most of them are documented on the VCF specification website under [Genotype Fields](http://www.1000genomes.org/wiki/Analysis/Variant%20Call%20Format/vcf-variant-call-format-version-41#genotype_fields).
+_Note: Currently some of the field names can be confusing._ A list of all available fields can be found with the _Fields..._ button. The default column names don't always correspond to the internal field names. There isn't currently a well-documented list of what each field means, but most of them are documented on the VCF specification website under [Genotype Fields](http://www.1000genomes.org/wiki/Analysis/Variant%20Call%20Format/vcf-variant-call-format-version-41#genotype_fields). The `INFO_EFF_*` fields come from[SnpEFF](http://snpeff.sourceforge.net/SnpEff_manual.html#output). 
+
+###### Examples
 
 If you want to look at all variants in a certain gene:
+
 ```INFO_EFF_GENE = tolC```
+
 If you want to look at all variants that have strong or moderate predicted phenotypic effects:
+
 ```INFO_EFF_IMPACT = HIGH | INFO_EFF_IMPACT = LOW```
+
 If you want to look in a certain region:
+
 ```CHROM = NC_000913 & POSITION > 500 & POSITION < 1000```
+
+##### Variant Sets
+
+Variant sets are a way to group variants after filtering. The sets created by default correspond to regions where the alignment had problems; either there was insufficient coverage, no coverage, too much coverage, or poor mapping quality (corresponding perhaps to regions that are non-unique). 
+
+###### Creating a blank set
+
+You can create your own blank sets from the Sets tab in the _Data_ view. After creating a set, you can add variants to it in the _Analyze_ view 
+
+###### Uploading a set from a VCF file
+
+You can also upload a variant set from a VCF file. Only the first 5 columns of the VCF will be used. The file must be tab delimited. Here is an example:
+
+```
+#CHROM	        POS	ID	REF	ALT
+NC_000913	2242	.	G	A
+NC_000913	76	.	C	A
+NC_000913	3170	.	T	C
+NC_000913	1623	.	G	C
+NC_000913	3879	.	A	G
+NC_000913	3112	.	A	T
+NC_000913	1577	.	C	T
+NC_000913	5352	.	G	A
+NC_000913	4386	.	A	T
+NC_000913	1167	.	G	T
+NC_000913	5425	.	T	A
+NC_000913	951	.	C	A
+NC_000913	3993	.	A	G
+NC_000913	226	.	G	C
+NC_000913	2939	.	T	G
+NC_000913	92	.	C	A
+NC_000913	5563	.	A	C
+NC_000913	4446	.	A	C
+NC_000913	607	.	A	G
+NC_000913	5088	.	A	T
+```
 
 
 ### Troubleshooting:
-I can log in via SSH but the web interface doesn't load!
+* I can log in via SSH but the web interface doesn't load!
 
 >You've probably forgotten to allow access to your instance through web interfaces. This can be fixed by adding the following connections to your security group:
 * All ICMP
 * All TCP
 * All UDP
-
 >You can do this by going to the Network & Security -> Security Groups section of the EC2 dashboard and editing the security group that you created in your instance. If you've forgotten this can be found in the main instance dash on the far right under security groups. Click on that and you should be able to edit inbound rules by right clicking on the Group ID
 
+* I've managed to load the webpage but get a 502 bad gateway error!
 
+>Millstone is probably loading up, try again in a few minutes.
 
-I've managed to load the webpage but get a 502 bad gateway error!
+* Registration is closed.
 
->Millstone is probably loading up, try again in a few minutes. If it still doesn't work contact Gleb :D. 
+>Only one user is allowed to register (as soon as the server boots up), and afterwards registration is closed.
 
+* Millstone just sits there after importing a template file.
 
+>This could be any number of things. If your template file is formatted correctly, it could be a completely out of space error, so check that you've got room on your drive containing Millstone. File formatting is often the biggest problem in this stage, so be careful that you've escaped spaces in file names. 
 
-Help! Registration is closed
-
->This shouldn't be seen once millstone is open to the public, so contact Gleb or Dan about this. You might have used the pre-release instance 
-
-Millstone just sits there after importing a template file
-
->This could be any number of things. If your template file is formatted correctly, it could be a completely out of space error, so check that you've got room on your drive containing Millstone. File formatting is often the biggest problem in this stage, so be careful that you've escaped spaces in file names. Also, make sure you're saving your file with unix line breaks. This seems to be the cause of 90% of silent failures during the template upload process (n=3) 
-
-I want to make sure everything's going right, where can I find the logs?
+* I want to make sure everything's going right, where can I find the logs?
 
 >The logs are by default at /var/log/supervisor
