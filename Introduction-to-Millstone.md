@@ -30,4 +30,4 @@ In the forseeable future Millstone will not be able to:
 * refactor genes or genomes
 * make you breakfast
 
-Finally, `0.5` is our first public release of Millstone, and there are bound to be some bugs. Thanks for helping us find them! 
+Finally, `0.5` is our first public release of Millstone, and there are bound to be some bugs. Thanks for helping us find them!  Please email them to us at millstonebio@gmail.com. Soon. we'll open up our repo to the public so you'll be able to report issues there directly.
