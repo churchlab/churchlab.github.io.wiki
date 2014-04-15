@@ -62,8 +62,8 @@ Select the Reference Genome tab, and click the green 'New' button. You can selec
 
 _Note: If you use a FASTA there will be no variant annotation information, so Genbank is recommended if you have one._
 
-*_Load file from NCBI_: Simply fill in the accession number (of the form NC_XXXXXX.X or similar) and give the reference genome a name. If you'd like to use a custom reference genome, you can upload a file from your desktop. You can check to make sure you've got the right accession number by comparing your genome's size to the number of nucleotides present in the reference genome. 
-*_Upload through browser_: If you have a local file with your genome, you can upload it with this option. If you have a large cassette insertion or plasmid you would also like to align, you can edit the FASTA/Genbank file to insert it into the genome (in the case of a cassette insertion), or add it as a separate chromosome (an additional FASTA or GenBank record). 
+* _Load file from NCBI_: Simply fill in the accession number (of the form NC_XXXXXX.X or similar) and give the reference genome a name. If you'd like to use a custom reference genome, you can upload a file from your desktop. You can check to make sure you've got the right accession number by comparing your genome's size to the number of nucleotides present in the reference genome. 
+* _Upload through browser_: If you have a local file with your genome, you can upload it with this option. If you have a large cassette insertion or plasmid you would also like to align, you can edit the FASTA/Genbank file to insert it into the genome (in the case of a cassette insertion), or add it as a separate chromosome (an additional FASTA or GenBank record). 
 
 ###### Samples
 Once that's done, move on to the samples tab. Open the upload samples dialog via the green _New_ button. Uploading happens in two steps. 
