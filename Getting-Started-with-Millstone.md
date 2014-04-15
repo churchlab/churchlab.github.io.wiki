@@ -44,7 +44,7 @@ It may take some time for your instance to initialize. Wait until all status che
 
 It should not be necessary at the moment, but if you need to SSH into the server, the command is:
 
-    `ssh -i ~/.ssh/your-key.pem ubuntu@ec2-xx-xx-xx-xx.compute-1.amazonaws.com`
+    ssh -i ~/.ssh/your-key.pem ubuntu@ec2-xx-xx-xx-xx.compute-1.amazonaws.com
 
 If permissions fail, `chmod` the key's permissions to 700.
 
