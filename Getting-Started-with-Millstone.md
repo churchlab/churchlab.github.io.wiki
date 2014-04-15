@@ -10,15 +10,9 @@ _All new users will want to use this guide. Docs for individuals wishing to conf
 
 You need to create to an Amazon Web Services (AWS) account. [Brad Chapman's getting started guide for cloudbiolinux](https://github.com/chapmanb/cloudbiolinux/blob/master/doc/intro/gettingStarted_CloudBioLinux.pdf?raw=true) has a solid first chapter with instructions on getting everything set up.
 
-### Locating the AMI
-
-**TODO**
-
 ### Cloning the AMI
 
-Load up your AWS account. In the [EC2 console](https://console.aws.amazon.com/ec2/v2/home), navigate to Instances, then press the Launch Instance button. This will launch a wizard that walks you through setting up a new instance. The following steps provide instructions for configuring this instance.
-
-1. In the new instance wizard, choose the latest Millstone AMI. Make sure you're in the N. Virginia instance (upper right dropdown)
+Load up your AWS account. Click the _Images_ tab in the EC2 control panel. There should be a search box at the top of the table. Search for Millstone, and our public AMI should appear. The AMI ID is `ami-ef839d86`. Select it, then press the Launch button. This will launch a wizard that walks you through setting up a new instance. The following steps provide instructions for configuring this instance.
 
 3. On the 'Choose instance type' tab, select an instance according to your needs. We recommend m3.medium (select General Purpose on the left).
 
