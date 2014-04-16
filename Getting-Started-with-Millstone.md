@@ -101,7 +101,7 @@ _Note: If you use a FASTA there will be no variant annotation information, so Ge
 Finally, select the checkbox next to the uploaded genome to mark it as your reference.
 
 #### Samples
-Once that's done, move on to the samples tab. Open the upload samples dialog via the green _New_ button. Uploading happens in two steps. 
+Once that's done, move on to the samples tab. Open the upload samples dialog via the green 'New' button. Uploading happens in two steps. 
 
 **Targets File**: First, we need to upload a _targets file_ so the server knows which FASTQ read files are associated with each sample. Download the targets template; the pop-up dialog box has a _This Template_ link. Fill in this template in Excel or a text editor, one row per sample. For each sample, only three columns are required:
 * Sample_Name
