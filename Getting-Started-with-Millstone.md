@@ -116,7 +116,9 @@ Click 'Done' to be taken back to the sample list. Select the uploaded samples yo
 
 #### Submit Alignment
 
-Finally! Click the _Run Alignment_ button in the last tab to start the alignment. (There are currently no user-configurable alignment options in tab #4.) Depending on your genome size, number of samples, and the size of the instance you chose, this could take time. You can see how individual sample alignments are progressing by clicking on the name of the alignment in the label column of the Alignments view. Every sample will have an _output log_ link and a Job Status.
+Finally! Click the _Run Alignment_ button in the last tab to start the alignment. (There are currently no user-configurable alignment options in tab #4.) Depending on your genome size, number of samples, and the size of the instance you chose, this could take time. You can see how individual sample alignments are progressing by clicking on the name of the alignment in the label column of the Alignments view. Every sample will have an _output log_ link and a Job Status. 
+
+After the individual samples are done aligning, the Alignment status will change to `VARIANT_CALLING` as variants across all samples are called in aggregate. Once this step has completed, then the Alignment status will read `COMPLETED` and you can switch to the _Analyze_ view to examine the called variants.
 
 ## Viewing Variants
 
