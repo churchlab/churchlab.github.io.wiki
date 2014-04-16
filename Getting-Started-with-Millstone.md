@@ -161,6 +161,12 @@ If you want to look in a certain region:
 
 ```CHROM = NC_000913 & POSITION > 500 & POSITION < 1000```
 
+### Marginal Calls
+
+We always run variant calling as diploid, even for haploid organisms like E. coli, so that some variants show as being heterozygous. This allows marginal calls to be made in cases where only a portion of the reads show a SNV, like due to a duplication or a variant in a non-unique region of the genome. Such marginal calls have an orange fraction icon in their ALT column, and can also be filtered on by using:
+
+```IS_HET = TRUE``` or ```IS_HET = FALSE```
+
 ### Variant Sets
 
 Variant sets are a way to group variants after filtering. The sets created by default correspond to regions where the alignment had problems; either there was insufficient coverage, no coverage, too much coverage, or poor mapping quality (corresponding perhaps to regions that are non-unique). 
