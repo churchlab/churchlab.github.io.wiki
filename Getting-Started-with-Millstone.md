@@ -23,6 +23,7 @@ _All new users will want to use this guide. Docs for individuals wishing to conf
  - [Links](#links)
  - [Fields and Filtering](#fields-and-filtering)
   - [Examples](#examples)
+ - [Marginal Calls](#marginal-calls)
  - [Variant Sets](#variant-sets)
   - [Creating a blank set](#creating-a-blank-set)
   - [Uploading a set from a VCF file](#uploading-a-set-from-a-vcf-file)
@@ -170,6 +171,8 @@ We always run variant calling as diploid, even for haploid organisms like E. col
 ### Variant Sets
 
 Variant sets are a way to group variants after filtering. The sets created by default correspond to regions where the alignment had problems; either there was insufficient coverage, no coverage, too much coverage, or poor mapping quality (corresponding perhaps to regions that are non-unique). 
+
+You can also create your own sets to group interesting variants, or those whose alignments you'd like to examine by eye. 
 
 #### Creating a blank set
 
