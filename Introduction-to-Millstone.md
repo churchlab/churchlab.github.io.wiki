@@ -1,3 +1,9 @@
+### Deployment
+
+Currently the best way to use Millstone is through Amazon AWS. Using Amazon allows you to avoid the complexity of installing all the dependencies from scratch on your own server, so this should be the quickest and easiest way to deploy for most users. It requires registering an Amazon AWS account. For projects under 50 genomes, a suitable Amazon instance should cost less than 2 dollars per day. It is easy to stop and start an instance when not in use.  Contact us if you’d prefer to deploy your own Millstone instance locally.
+
+We plan to write up a more complete AWS cost-guide in the future.
+
 ### Your Data
 You really just need two things to use Millstone:
 
