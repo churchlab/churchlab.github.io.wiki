@@ -112,6 +112,8 @@ Do not include paths, just filenames. These filenames need to match the actual f
 
 **Sample files**: If the format was correct, the dialog box will tell you which samples are awaiting upload. Click the _Upload sample files..._ button and select one or more FASTQ files. Holding the Control key (or Command on Mac) will allow you to select multiple files. You can perform the upload multiple times if necessary, until all your files are uploaded.
 
+Click 'Done' to be taken back to the sample list. Select the uploaded samples you want to include in the alignment, or select all by using the master checkbox at the top-left.
+
 #### Submit Alignment
 
 Finally! Click the _Run Alignment_ button in the last tab to start the alignment. (There are currently no user-configurable alignment options in tab #4.) Depending on your genome size, number of samples, and the size of the instance you chose, this could take time. You can see how individual sample alignments are progressing by clicking on the name of the alignment in the Alignments view. Every sample will have an _output log_ link and a Job Status.
