@@ -30,10 +30,4 @@ In the next few releases, we will add these features:
 * exporting aligned samples as new reference genomes
 * designing MAGE and CRISPR oligos
 
-In the forseeable future Millstone will not be able to:
-* perform de-novo assembly
-* align RNA-seq or CHIP-seq data
-* refactor genes or genomes
-* make you breakfast
-
 Finally, `0.5` is our first public release of Millstone, and there are bound to be some bugs. Thanks for helping us find them!  Please email them to us at millstonebio@gmail.com. Soon. we'll open up our repo to the public so you'll be able to report issues there directly.
