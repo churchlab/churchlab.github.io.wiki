@@ -98,6 +98,8 @@ _Note: If you use a FASTA there will be no variant annotation information, so Ge
 
 **Upload through browser**: If you have a local file with your genome, you can upload it with this option. If you have a large cassette insertion or plasmid you would also like to align, you can edit the FASTA/Genbank file to insert it into the genome (in the case of a cassette insertion), or add it as a separate chromosome (an additional FASTA or GenBank record). 
 
+Finally, select the checkbox next to the uploaded genome to mark it as your reference.
+
 #### Samples
 Once that's done, move on to the samples tab. Open the upload samples dialog via the green _New_ button. Uploading happens in two steps. 
 
