@@ -1,3 +1,5 @@
+**DISCLAIMER: The current Millstone Amazon setup leaves your application open to the web. Even though user accountsa are password-protected, certain uploaded and/or processed data is downloadable without authentication if others "guess" the right urls. Realistically, this shouldn't be a problem for most projects, but we're letting you know just in case.**
+
 This guide walks you through cloning the latest stable Amazon Machine Image (AMI) configured with Millstone. The AMI will automatically set up Millstone, all you need to do is clone it into an Amazon instance, start the instance, and log in. 
 
 _All new users will want to use this guide. Docs for individuals wishing to configure their instance or modify source code are coming soon._
