@@ -164,9 +164,19 @@ If you want to look in a certain region:
 
 ### Marginal Calls
 
-We always run variant calling as diploid, even for haploid organisms like E. coli, so that some variants show as being heterozygous. This allows marginal calls to be made in cases where only a portion of the reads show a SNV, like due to a duplication or a variant in a non-unique region of the genome. Such marginal calls have an orange fraction icon in their ALT column, and can also be filtered on by using:
+We always run variant calling as diploid, even for haploid organisms like E. coli, so that some poorly-supported variants appear heterozygous. This allows marginal calls to be made in cases where only a portion of the reads show a SNV, in cases of regional duplications or if reads map to a non-unique region of the genome. Such marginal calls have an orange fraction icon in their ALT column, and can also be filtered on by using:
 
 ```IS_HET = TRUE``` or ```IS_HET = FALSE```
+
+Additionally, the ```GT_TYPE``` field is another way to distinguish marginal from strongly called variants. `GT_TYPE` can take values between 0 or 1 for each sample/variant combination:
+
+* 0 means the variant was called as reference in the sample
+* 1 means the variant was called as heterozygous (i.e. marginal) in the sample
+* 2 means the variant was called as homozygous (well-supported) in the sample
+
+If you'd like to filter on only well-supported variants that have moderate to strong affects on genes, you can use the filter: 
+
+```GT_TYPE = 2 & (INFO_EFF_IMPACT = HIGH | INFO_EFF_IMPACT = MODERATE)```
 
 ### Variant Sets
 
