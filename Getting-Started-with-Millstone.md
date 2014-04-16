@@ -42,7 +42,7 @@ You need to create to an Amazon Web Services (AWS) account. [Brad Chapman's gett
 
 2. In the Choose AMI tab, select Community AMIs in the left panel, then search for "millstone", or search directly using our beta release ami id: ami-73465f1a.
 
-3. On the 'Choose instance type' tab, select an instance according to your needs. We recommend m3.medium (select General Purpose on the left).
+3. On the 'Choose instance type' tab, select an instance according to your needs. We recommend m3.medium (select General Purpose on the left). The number of vCPUs will determine how many genomes can be simultaneously aligned.
 
 4. In 'Configure instance', the only setting we recommend changing is explicitly setting the Availability Zone (we always use `us-east-1a`). You can only move EBS (Amazon hard drives) between instances in the same zone, so it'll make things easier to consistently make everything in the same zone.
 
