@@ -130,7 +130,7 @@ There are two ways to view variants.
 
 **Cast**: Cast displays a summary row for one variant across all samples. You can see how many samples the variant is present in, as well as the variant's effects.
 
-**Melted**: 'Melting' the view shows one row for every combination of sample and and variant. It essentially multiplies the rows by the number of samples, so you can see data specific to individual samples. If a variant is not called in a sample, it's _Alt_ row will be blank. 
+**Melted**: 'Melting' the view shows one row for every combination of sample and and variant. It essentially multiplies the rows by the number of samples, so you can see data specific to individual samples. If a variant is not called in a sample, it's _Alt_ column will be blank. 
 
 ### Links
 
