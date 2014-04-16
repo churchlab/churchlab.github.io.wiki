@@ -135,12 +135,15 @@ There are two ways to view variants.
 
 ### Links
 
-There are three link icons next to every sample. 
-*_The magnifying glass_ icon 'zooms in' to the melted view for that variant across all samples. 
-*_The read alignment_ icon shows how individual fastq reads align around a variant. It is useful for doing visual QC on an alignment, to make sure your reads are properly aligned around your variant.
-*_The bar graph_ icon shows the coverage of your reads. Areas of high or low coverage might be of interest, and this view is more compact, which makes it easier to compare multiple samples.
+There are three link icons next to every sample.
 
-_If an icon is gray in the Cast view, it is disabled because it is too intensive to display many samples simultaneously. Zoom into the variant (with the magnifying glass) and inspect individual samples. You can manually add and remove tracks in Jbrowse via the track list on the left. 
+* _The magnifying glass_ icon 'zooms in' to the melted view for that variant across all samples. 
+* _The read alignment_ icon shows how individual fastq reads align around a variant. It is useful for doing visual QC on an alignment, to make sure your reads are properly aligned around your variant.
+* _The bar graph_ icon shows the coverage of your reads. Areas of high or low coverage might be of interest, and this view is more compact, which makes it easier to compare multiple samples.
+
+_Note: If an icon is gray in the Cast view_ it is disabled because it is too intensive to display many samples simultaneously. Zoom into the variant (with the magnifying glass) and inspect individual samples. You can manually add and remove tracks in Jbrowse via the track list on the left.
+
+More information about using JBrowse and understanding its visualization can be found at its [website](http://jbrowse.org/).
 
 ### Fields and Filtering
 
