@@ -55,15 +55,17 @@ You need to create to an Amazon Web Services (AWS) account. [Brad Chapman's gett
     * All TCP
     * All UDP
     * SSH
-8. Continue to the final tab where you'll press 'Launch the instance'. Select or create a key. If you create the key, download and save the private key. (_If you lose the private key there's no way to ssh back into your instance. You'll have to terminate it and create a new one._)
+8. Continue to the final tab where you'll press 'Launch the instance'. Select or create a public/private key pair. If you create the key, download and save the private key, and put it somewhere safe (we suggest `~/.ssh/`.) (_If you lose the private key there's no way to ssh back into your instance. You'll have to terminate it and create a new one._)
 
 It takes about 5-10 minutes for the instance to launch and all bootstrapping to finish, after which your Millstone is ready to grind!
 
 ## Accessing your instance
 
+Go back to the [EC2 console Instances page](https://console.aws.amazon.com/ec2/v2/home?#Instances:) and make sure you are in the correct region, using the dropdown in the top right. The instance you created should be visible in the list. When it is ready, its _Status Checks_ column should say '2/2 checks passed'.
+
 ### In the browser
 
-The webpage to go to can be found under **Public DNS**. The url should look like:
+Select the instance from the list, and the info pane should appear below the instance list. In the Description tab, the webpage URL to can be found under **Public DNS**. The url should look like:
 `ec2-xx-xx-xx-xx.compute-1.amazonaws.com`
 
 It may take some time for your instance to initialize. Wait until all status checks are completed before attempting to log in. If the server doesn't come up, it might still be loading.
@@ -74,7 +76,7 @@ It should not be necessary at the moment, but if you need to SSH into the server
 
     ssh -i ~/.ssh/your-key.pem ubuntu@ec2-xx-xx-xx-xx.compute-1.amazonaws.com
 
-If permissions fail, `chmod` the key's permissions to 700.
+(This assumes you put the private key you generated in `~/.ssh/`). If permissions fail on your key, `chmod` the key's permissions to 700.
 
 ## Using Millstone
 
