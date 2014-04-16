@@ -30,4 +30,4 @@ In the next few releases, we will add these features:
 * exporting aligned samples as new reference genomes
 * designing MAGE and CRISPR oligos
 
-Finally, `0.5` is our first public release of Millstone, and there are bound to be some bugs. Thanks for helping us find them!  Please email them to us at millstonebio@gmail.com. Soon. we'll open up our repo to the public so you'll be able to report issues there directly.
+Finally, `0.5` is our first public release of Millstone, and there are bound to be some bugs. Thanks for helping us find them!  Please email them to us at millstonebio@gmail.com. Soon, we'll open up our repo to the public so you'll be able to report issues there directly.
