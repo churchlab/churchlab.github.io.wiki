@@ -260,3 +260,7 @@ This way, you can identify variants you expected to be called in your samples, s
 * I want to make sure everything's going right, where can I find the logs?
 
 >The logs are by default at /var/log/supervisor
+
+* My alignment failed! How can I figure out what went wrong?
+
+> Go to the individual sample page and check out the error log. If you send the log to the developers, we might be able to help. One common reason for alignment pipeline failures is insufficient disk space. _Budget at least 2 GB  of disk space per sample when you make your instance._ If you do more than one alignment (because you want to add more samples, or one fails, or you change alignment settings), be sure to delete the old alignments first or you might run out of space. Currently Millstone does not check for space constraints automatically.
