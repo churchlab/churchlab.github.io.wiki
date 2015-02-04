@@ -136,6 +136,8 @@ After the individual samples are done aligning, the Alignment status will change
 
 ## Viewing Variants
 
+![Millstone Analyze View](https://cloud.githubusercontent.com/assets/515076/6035486/7d4c2f2c-ac02-11e4-8269-c874b7e42c85.png)
+
 All sample, reference genome, and alignments are listed in the _Data_ view (the toggle switch in the top left). Clicking over to the _Analyze_ view will allow you to filter through multi-sample variants and view their aligned reads. Use the dropdowns on the left below the Data/Analyze toggle to select your alignment and your reference genome and choose _Variants_. Once the alignments are complete, you should see a list of all variants that have been identified across all samples.
 
 ###  Cast vs. Melted
