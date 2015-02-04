@@ -43,7 +43,7 @@ You need to create to an Amazon Web Services (AWS) account. [Brad Chapman's gett
 
 1. Login to <https://console.aws.amazon.com/console/home> and proceed to EC2. In the upper-right corner, be sure to select the N. Virgina region. We can't guarantee our AMI is visible outside of that region. From the EC2 dashboard, press `Launch Instance`, which will take you into a Wizard to have you configure your instance.
 
-2. In the Choose AMI tab, select Community AMIs in the left panel, then search for "millstone", or search directly using our beta release ami id: ami-c9746da0.
+2. In the Choose AMI tab, select Community AMIs in the left panel, then search for "millstone". As of this writing, the most current is `millstone_combined_2015_02_03`.
 
 3. On the 'Choose instance type' tab, select an instance according to your needs. We recommend m3.medium (select General Purpose on the left). The number of vCPUs will determine how many genomes can be simultaneously aligned.
 
@@ -160,7 +160,7 @@ More information about using JBrowse and understanding its visualization can be 
 
 ### Fields and Filtering
 
-Millstone uses a simple to understand query syntax for filtering variants.
+Millstone uses a simple language to understand query syntax for filtering variants.
 
 _Note: Currently some of the field names can be confusing._ A list of all available fields can be found with the _Fields..._ button. The default column names don't always correspond to the internal field names. There isn't currently a well-documented list of what each field means, but most of them are documented in the [VCF specification](http://www.1000genomes.org/wiki/Analysis/Variant%20Call%20Format/vcf-variant-call-format-version-41). The `INFO_EFF_*` fields come from [SnpEFF](http://snpeff.sourceforge.net/SnpEff_manual.html#output). 
 
@@ -232,6 +232,7 @@ NC_000913	607	.	A	G
 NC_000913	5088	.	A	T
 ```
 
+This way, you can identify variants you expected to be called in your samples, such as alleles targeted by MAGE oligonucleotides.
 
 ## Troubleshooting:
 * I can log in via SSH but the web interface doesn't load!
