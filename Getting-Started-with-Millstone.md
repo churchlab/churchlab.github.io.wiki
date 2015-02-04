@@ -124,6 +124,8 @@ Once you upload the template, it will list the samples awaiting upload:
 
 You can then upload the individual files matching the filenames in the template.
 
+> **NOTE:** If sample upload fails or you disconnect, you can refresh the page, and the sample will still be AWAITING_UPLOAD. You can then try to upload the sample again.
+
 #### Alignment Settings
 
 By default, Millstone treats all samples as diploid. This allows ambiguous variants to be called as heterozygous. You can choose to keep all of these ambiguous variants, to keep only those where at least some samples are called as non-ambiguous, or throw away ambiguous variants all together. If you have many samples, we suggest the latter two options to keep the database size manageable.
